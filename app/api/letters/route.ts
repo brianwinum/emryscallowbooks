@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SITE_LIVE } from "@/content/config";
 
 /**
  * Letters form endpoint — the integration point for the house Mautic instance.
@@ -9,8 +10,8 @@ import { NextResponse } from "next/server";
  *   MAUTIC_FORM_NAME   form alias (mauticform[formName])
  *   MAUTIC_EMAIL_FIELD email field alias (default "email")
  *
- * Until configured: non-production builds simulate success so the flow can be
- * reviewed; production returns an error rather than silently dropping the
+ * Until configured: pre-launch builds simulate success so the flow can be
+ * reviewed; the live site returns an error rather than silently dropping the
  * address. Responds JSON to fetch (Accept: application/json); otherwise
  * redirects (JS-off path) to /letters with the resulting state.
  */
@@ -23,7 +24,7 @@ async function submit(email: string): Promise<Result> {
   const url = process.env.MAUTIC_FORM_URL;
   const formId = process.env.MAUTIC_FORM_ID;
   if (!url || !formId) {
-    if (process.env.VERCEL_ENV === "production") return { ok: false, reason: "unavailable" };
+    if (SITE_LIVE) return { ok: false, reason: "unavailable" };
     return { ok: true, simulated: true };
   }
   const field = process.env.MAUTIC_EMAIL_FIELD || "email";

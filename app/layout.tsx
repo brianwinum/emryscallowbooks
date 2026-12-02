@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { cinzel, garamond, alegreya } from "@/lib/fonts";
-import { SITE_URL } from "@/content/config";
+import { SITE_URL, SITE_LIVE } from "@/content/config";
 import { metaDescription } from "@/content/book";
 import { ogImages } from "@/lib/seo";
 import "./globals.css";
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg" },
+  robots: SITE_LIVE ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: "#14110e", colorScheme: "dark" };

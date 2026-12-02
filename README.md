@@ -15,4 +15,4 @@ npm run prelaunch  # launch gate — fails while owner-held items are open
 - **Featured book and series shelf** are data (`content/home.ts`): rotate the featured slot or add a shelf panel without layout changes.
 - **Letters form** posts to `/api/letters`, which forwards to the house Mautic instance (env vars in `.env.example`). Works with JavaScript off.
 - **Analytics**: Vercel Web Analytics — cookie-free, scoped to this project. No cookie banner.
-- Non-production builds show dashed review markers on draft items and are `noindex` (robots disallow).
+- **Launch switch**: until `NEXT_PUBLIC_SITE_LIVE=1` is set on Vercel production, every build (including the production *.vercel.app URL) is pre-launch: `noindex`, dashed review markers on draft items, letters form simulated if Mautic is unconfigured. Set it only after `npm run prelaunch` passes.

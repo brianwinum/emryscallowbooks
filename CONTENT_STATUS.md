@@ -1,6 +1,6 @@
 # Content status — what is final, what is flagged
 
-Run `npm run prelaunch` to list every open gate. The site does not launch while it fails.
+Run `npm run prelaunch` to list every open gate. The site does not launch while it fails. Launching = setting `NEXT_PUBLIC_SITE_LIVE=1` on Vercel production.
 
 ## PROPOSED (owner approval required before it ships)
 - **About › "On the research"** — `content/about.ts` (`research`), from the build handoff appendix. Gate: `config.researchApproved`.

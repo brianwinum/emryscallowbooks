@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/content/config";
+import { SITE_URL, SITE_LIVE } from "@/content/config";
 
-/** Only Vercel production is indexable; previews and local builds are not. */
+/** Indexable only once the site is live (see SITE_LIVE in content/config.ts). */
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.VERCEL_ENV !== "production") return { rules: { userAgent: "*", disallow: "/" } };
+  if (!SITE_LIVE) return { rules: { userAgent: "*", disallow: "/" } };
   return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_URL}/sitemap.xml` };
 }

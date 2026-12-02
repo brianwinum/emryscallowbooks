@@ -54,5 +54,13 @@ export function amazonHref(): { href: string; pending: boolean } {
   return { href: "#", pending: true };
 }
 
-/** Draft markers render on every build that is not Vercel production. */
-export const SHOW_DRAFT_MARKERS = process.env.NEXT_PUBLIC_VERCEL_ENV !== "production";
+/**
+ * LAUNCH SWITCH. Until NEXT_PUBLIC_SITE_LIVE=1 is set on the Vercel production
+ * environment (only after `npm run prelaunch` passes), every build — including
+ * the *.vercel.app production URL — is treated as pre-launch: noindex, draft
+ * markers visible, letters form simulated when Mautic is unconfigured.
+ */
+export const SITE_LIVE = process.env.NEXT_PUBLIC_SITE_LIVE === "1" && process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
+
+/** Draft markers render on every pre-launch build. */
+export const SHOW_DRAFT_MARKERS = !SITE_LIVE;
