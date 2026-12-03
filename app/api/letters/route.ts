@@ -73,5 +73,5 @@ export async function POST(req: Request) {
     });
   }
   const status = result.ok ? "joined" : result.reason === "invalid" ? "invalid" : "error";
-  return NextResponse.redirect(new URL(`/letters?status=${status}#letters-page`, req.url), 303);
+  return NextResponse.redirect(new URL(`/letters/?status=${status}#letters-page`, req.url), 303);
 }

@@ -1,18 +1,30 @@
 # emryscallowbooks.com
 
-Author site for Emrys Callow — *The Night Charter*, Book 1 of The Rune-Bound (Black Barrow Press).
-Next.js (App Router) on Vercel.
+Author site for Emrys Callow — historical fiction and horror from Black Barrow Press, launching with *The Night Charter*, Book 1 of The Rune-Bound.
+Built to the MASTER site build handoff (2026-12-03). Next.js (App Router) on Vercel.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
 npm run build
-npm run prelaunch  # launch gate — fails while owner-held items are open
+npm run prelaunch  # launch gate — fails while any blocker or approval is open
 ```
 
-- **Copy** lives in `content/` and is verbatim from the owner's specs, the KDP listing package and the FINAL manuscript excerpt. Blurb and excerpt files are generated from those sources, not retyped.
-- **Launch-blocking values** live in `content/config.ts`. See `CONTENT_STATUS.md` for every PROPOSED, DRAFT and PENDING item.
-- **Featured book and series shelf** are data (`content/home.ts`): rotate the featured slot or add a shelf panel without layout changes.
-- **Letters form** posts to `/api/letters`, which forwards to the house Mautic instance (env vars in `.env.example`). Works with JavaScript off.
+## Where things live
+
+- `content/catalogue.ts` — series and books (MASTER §5). Every book/series page, the Books index, the featured slot, the series shelf, the footer and the sitemap render from it. **Adding a book or series is a data entry.** The full description and excerpt come from `content/blurb.ts` and `content/excerpt.ts`, generated from the KDP package and the final manuscript, never retyped.
+- `content/daybook.ts` — The Daybook entries (`/blog/`), category stamps.
+- `content/podcast.ts` — The Black Ledger show and episodes (`/podcast/`). Episodes stay off the site until `published: true`; the index switches from *announced* to *live* via `show.state`.
+- `content/pages.ts` — page copy, verbatim from the handoff. Strings marked NOT SPECCED await owner wording.
+- `content/legal.ts` — Privacy, Terms, Accessibility (DRAFT).
+- `content/config.ts` — launch blockers, approvals, magnet slot, social handles, the launch switch.
+- `CONTENT_STATUS.md` — every PENDING / DRAFT / PROPOSED / APPROVAL item.
+
+## Behaviour
+
+- **Buy links** derive from the ASIN. No ASIN → the word *Forthcoming*, never a dead button.
+- **Letters form** posts to `/api/letters` → house Mautic (double opt-in on the Mautic side). **Contact form** posts to `/api/contact` → a second Mautic form whose notification delivers to the author mailbox. Both work with JavaScript off. Env vars in `.env.example`.
+- **Magnet slot** and `/free-tale/` stay unrendered until `config.magnet` is set.
 - **Analytics**: Vercel Web Analytics — cookie-free, scoped to this project. No cookie banner.
-- **Launch switch**: until `NEXT_PUBLIC_SITE_LIVE=1` is set on Vercel production, every build (including the production *.vercel.app URL) is pre-launch: `noindex`, dashed review markers on draft items, letters form simulated if Mautic is unconfigured. Set it only after `npm run prelaunch` passes.
+- **Launch switch**: until `NEXT_PUBLIC_SITE_LIVE=1` is set on Vercel production, every build is pre-launch: `noindex`, robots disallow, review markers on draft items, forms simulated if Mautic is unconfigured, unrecorded episodes viewable as unlisted template previews. Set it only after `npm run prelaunch` passes.
+- `/the-night-charter` (the 2026-12-02 URL) redirects permanently to `/books/the-night-charter/`.

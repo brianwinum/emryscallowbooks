@@ -1,33 +1,36 @@
-# Content status — what is final, what is flagged
+# Content status (MASTER handoff §11)
 
-Run `npm run prelaunch` to list every open gate. The site does not launch while it fails. Launching = setting `NEXT_PUBLIC_SITE_LIVE=1` on Vercel production.
+`npm run prelaunch` enforces the items marked ⛔.
 
-## PROPOSED (owner approval required before it ships)
-- **About › "On the research"** — `content/about.ts` (`research`), from the build handoff appendix. Gate: `config.researchApproved`.
+## Launch blockers
+- ⛔ **Tagline** — owner choosing. Draft line carried in `config.tagline`; footer promise line takes it once `taglineApproved`.
+- ⛔ **ASIN + Amazon link** — `catalogue.ts › biblio.asin`. Until set, buy buttons read *Forthcoming*. Publication date also null until set.
+- ⛔ **Mailbox** — hello@emryscallowbooks.com (`config.authorMailboxLive`). Contact page, direct-address lines and the Editorial Policy closing depend on it. Contact is out of the sitemap until live.
+- ⛔ **Cover art** — final 1600×2560 render, verified, into `cover.src`.
+- ⛔ **Legal trio** — DRAFT texts in `content/legal.ts`, `[EFFECTIVE DATE]` slot; `config.legalApproved`.
 
-## DRAFT (owner confirms final text before launch)
-- **Privacy** and **Terms** — `content/legal.ts`. House pattern: cookie-free analytics; form data delivered to the press's Purelymail mailboxes; New York governing law. `[EFFECTIVE DATE]` and `[CONTACT MAILBOX]` are pending slots. Gate: `config.legalApproved`.
+## Approvals (built in place, flagged)
+- ⛔ About › *On the research* — PROPOSED (`config.researchApproved`).
+- ⛔ Editorial Policy (`config.editorialPolicyApproved`).
+- ⛔ Book 1 content notes (`config.contentNotesApproved`).
 
-## PENDING (marked slots — never fill with guesses)
-| Item | Where | Notes |
-|---|---|---|
-| Tagline | `config.tagline` / `config.taglineApproved` | Draft line stands in the build; does not launch unless the owner confirms. `null` hides it. |
-| Cover art (1600×2560) | `content/book.ts` → `cover.src` | Register placeholder until final art is verified. Also becomes the OG image. |
-| Painted art | `content/home.ts` (`hero.art`, series `art`), `content/book.ts` (`pageArt`, three `world[].art`) | Drop the file into `public/art/` and set `src`; layout does not change. Alt text is written for the intended paintings — revise it to describe the final art. The Enemy detail is not yet briefed (alt empty). |
-| Amazon / ASIN | `config.asin` | Until set: `href="#"` and `data-asin-link="pending"` on every buy link. |
-| Mautic form | env `MAUTIC_FORM_URL`, `MAUTIC_FORM_ID`, `MAUTIC_FORM_NAME`, `MAUTIC_EMAIL_FIELD` | Integration point: `app/api/letters/route.ts`. Unconfigured: previews simulate success; production returns an error. |
-| Rights mailbox | `config.rightsMailboxLive` | About's rights line renders only once rights@ exists (spec §7). |
-| Textures | `app/globals.css` `--tex-vellum` / `--tex-stone` / `--tex-wood` | Still the mockup's SVG-noise stand-ins; replace with scanned material textures. |
-| Marks | `components/Marks.tsx`, `public/icon.svg` | Seal and iron ring are CSS stand-ins; replace with engraved/painted mark art. |
+## Assets pending
+- ⛔ Painted art: home hero, series panel, three world entries (world-enemy also needs alt text), book-page backdrop.
+- ⛔ Show art, painted, 3000×3000 exactly.
+- ⛔ Marks: imprint seal and Rune-Bound knot (CSS stand-ins in `components/Marks.tsx`).
+- ⛔ Material textures (SVG-noise stand-ins in `app/globals.css`).
+- OG images: register placeholders in `public/og/` until art arrives.
 
-## NOT SPECCED (build placeholders — owner to replace or approve)
-- Letters error/pending strings — `content/letters.ts` → `unspecced`.
-- Page titles/descriptions for The Book, About, Letters, Privacy, Terms (only the Home title and the meta description are specced).
-- About page section label "ABOUT" and "The Press" as a heading.
+## Integration pending
+- ⛔ Letters Mautic form (`MAUTIC_FORM_*`).
+- ⛔ Contact Mautic form (`MAUTIC_CONTACT_FORM_*`).
 
-## Fences (do not cross)
-- Firewall: no link, mention, shared branding, analytics ID or anything else shared with any other author, press, site or agency.
-- No future-series names anywhere — including comments and metadata. The shelf ships with one panel.
-- No photograph of a person; no credentials beyond the canonical bio and the approved research section.
-- No social icons until handles are claimed; no postal address until one is set.
-- Copy is verbatim. If a string seems wrong, flag it; do not fix it.
+## Copy pending (not in the package)
+- Series page expanded promise (`promiseExpanded: null` — shelf promise stands in, marked).
+- Daybook entry bodies, including Nº 1's opening (index, template, standfirsts are live).
+- Book one-line hook — the Book page's italic line stands in on the Books index.
+- NOT SPECCED strings in `content/pages.ts`: form pending/error messages, contact field labels and submit, 404 link labels.
+- Press rights mailbox line on About (`config.pressRightsMailboxLive`, address not supplied).
+
+## Owner's, outside the build
+Social handles (footer row appears when `config.social` has entries) · imprint postal address (footer stays address-free) · the free tale (`config.magnet`, `/free-tale/`) · podcast recording (episodes `published: true`, `show.state: "live"`, `show.platforms`).

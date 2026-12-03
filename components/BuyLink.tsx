@@ -1,15 +1,21 @@
-import { amazonHref } from "@/content/config";
+import { amazonHref, type Book } from "@/content/catalogue";
+import { bookPage } from "@/content/pages";
 
-/** Amazon (Kindle) link. href="#" + data-asin-link="pending" until the ASIN is set. */
-export function BuyLink({ className, children }: { className?: string; children: React.ReactNode }) {
-  const { href, pending } = amazonHref();
+/**
+ * Amazon link derived from the ASIN (§5). With no ASIN it renders the word
+ * "Forthcoming" as a stamp — never a dead button or href="#".
+ */
+export function BuyLink({ book, className, children }: { book: Book; className?: string; children: React.ReactNode }) {
+  const href = amazonHref(book);
+  if (!href) {
+    return (
+      <span className={`forthcoming ${className?.includes("btn") ? "forthcoming-btn" : ""}`} data-asin-link="pending">
+        {bookPage.forthcoming}
+      </span>
+    );
+  }
   return (
-    <a
-      className={className}
-      href={href}
-      data-asin-link={pending ? "pending" : "live"}
-      {...(pending ? {} : { rel: "noopener", target: "_blank" })}
-    >
+    <a className={className} href={href} rel="noopener" target="_blank" data-asin-link="live">
       {children}
     </a>
   );

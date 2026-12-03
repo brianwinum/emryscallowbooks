@@ -1,7 +1,7 @@
 /**
- * PLACEHOLDER MARKS. The mound-and-door imprint seal and the iron ring are
- * CSS stand-ins from the mockup. Final marks must be engraved/painted
- * artwork (spec §1) — replace these with the supplied art, same sizes.
+ * PLACEHOLDER MARKS. The mound-and-door imprint seal and the Rune-Bound knot
+ * mark are CSS stand-ins. Final marks must be engraved/wax artwork, never
+ * flat geometry (§2) — replace these with the supplied art, same sizes.
  */
 export function Seal({ size = 46, className = "" }: { size?: number; className?: string }) {
   return (
@@ -13,6 +13,7 @@ export function Seal({ size = 46, className = "" }: { size?: number; className?:
   );
 }
 
-export function Ring({ size = 54 }: { size?: number }) {
-  return <span className="ring" style={{ ["--s" as string]: `${size}px` }} aria-hidden="true" />;
+/** Rune-Bound knot mark (engraved style). PLACEHOLDER: iron ring stand-in. */
+export function Knot({ size = 54 }: { size?: number }) {
+  return <span className="ring knot" data-mark="knot-pending" style={{ ["--s" as string]: `${size}px` }} aria-hidden="true" />;
 }

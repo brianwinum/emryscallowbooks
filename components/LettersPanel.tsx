@@ -2,36 +2,42 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { letters } from "@/content/letters";
+import Image from "next/image";
+import { letters } from "@/content/pages";
+import { config } from "@/content/config";
 import { Rich } from "./Rich";
 import { Seal } from "./Marks";
 
 type Status = "idle" | "submitting" | "success" | "invalid" | "error";
 
 /**
- * Letters panel (Home section + /letters page).
+ * §3.2 — the letters form, one component used everywhere.
  *
- * INTEGRATION POINT — the form posts to /api/letters (app/api/letters/route.ts),
- * which forwards to the house Mautic instance configured by environment
- * variables. Field contract: one email field; submit "Join the letters";
- * success replaces the panel in place.
+ * INTEGRATION POINT — posts to /api/letters (app/api/letters/route.ts), which
+ * forwards to the house Mautic instance configured by environment variables
+ * (double opt-in runs on the Mautic side). Success replaces the panel in place.
  *
  * Degrades with JS off: the native form POSTs to /api/letters, which
- * redirects to /letters?status=joined and the success state renders
+ * redirects to /letters/?status=joined and the success state renders
  * server-side.
+ *
+ * §3.3 — the magnet slot renders only when config.magnet is set.
  */
 export function LettersPanel({
   initialStatus = "idle",
   headingLevel = "h2",
+  heading = letters.heading,
   id = "letters",
 }: {
   initialStatus?: Status;
   headingLevel?: "h1" | "h2";
+  heading?: string;
   id?: string;
 }) {
   const [status, setStatus] = useState<Status>(initialStatus);
   const successRef = useRef<HTMLParagraphElement>(null);
   const H = headingLevel;
+  const magnet = config.magnet;
 
   useEffect(() => {
     if (status === "success" && initialStatus !== "success") successRef.current?.focus();
@@ -60,14 +66,19 @@ export function LettersPanel({
   }
 
   const done = status === "success";
-  const msg =
-    status === "invalid" ? letters.unspecced.invalid : status === "error" ? letters.unspecced.error : null;
+  const msg = status === "invalid" ? letters.unspecced.invalid : status === "error" ? letters.unspecced.error : null;
 
   return (
     <section id={id} className="letters-wrap" aria-labelledby={`${id}-heading`}>
       <div className="vellum letters-panel">
+        {magnet && !done && (
+          <Link className="magnet" href="/free-tale/">
+            <Image src={magnet.cover} alt={magnet.coverAlt} width={120} height={192} />
+            <span>{magnet.offerLine}</span>
+          </Link>
+        )}
         <H id={`${id}-heading`} className="letters-heading">
-          {letters.heading}
+          {heading}
         </H>
         {done ? (
           <div className="letters-success">
@@ -78,14 +89,10 @@ export function LettersPanel({
           </div>
         ) : (
           <>
-            {letters.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)} className="letters-copy">
-                {p}
-              </p>
-            ))}
+            <p className="letters-copy">{letters.cadence}</p>
             <form
               className="letters-form"
-              action="/api/letters"
+              action="/api/letters/"
               method="post"
               onSubmit={onSubmit}
               noValidate
@@ -119,7 +126,7 @@ export function LettersPanel({
               {msg}
             </p>
             <p className="letters-privacy">
-              {letters.privacyLine} <Link href="/privacy">{letters.privacyLink}</Link>
+              {letters.smallPrint} <Link href="/privacy/">{letters.privacyLink}</Link>
             </p>
           </>
         )}

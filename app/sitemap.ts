@@ -1,6 +1,29 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/content/config";
+import { SITE_URL, config } from "@/content/config";
+import { books, series, bookPath, seriesPath } from "@/content/catalogue";
+import { daybook, stamps, entryPath } from "@/content/daybook";
+import { publishedEpisodes, episodePath } from "@/content/podcast";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/the-night-charter", "/about", "/letters", "/privacy", "/terms"].map((p) => ({ url: `${SITE_URL}${p}` }));
+  const paths = [
+    "/",
+    "/books/",
+    ...series.map(seriesPath),
+    ...books.filter((b) => b.published).map(bookPath),
+    "/blog/",
+    ...Object.keys(stamps).map((s) => `/blog/category/${s}/`),
+    ...daybook.map(entryPath),
+    "/podcast/",
+    ...publishedEpisodes().map(episodePath),
+    "/about/",
+    "/letters/",
+    ...(config.magnet ? ["/free-tale/"] : []),
+    ...(config.authorMailboxLive ? ["/contact/"] : []),
+    "/content-notes/",
+    "/editorial-policy/",
+    "/privacy/",
+    "/terms/",
+    "/accessibility/",
+  ];
+  return paths.map((p) => ({ url: p === "/" ? SITE_URL : `${SITE_URL}${p}` }));
 }

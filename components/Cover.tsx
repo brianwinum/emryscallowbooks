@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { book } from "@/content/book";
+import type { Book } from "@/content/catalogue";
 
 /**
  * Cover slot (1600×2560, aspect 5/8). PLACEHOLDER in register until the
- * owner's final art arrives and is verified. The placeholder's title and
- * author are live text, never baked into an image.
+ * owner's final art arrives and is verified (LAUNCH BLOCKER 4). The
+ * placeholder's title and author are live text, never baked into an image.
  */
-export function Cover({ sizes, priority = false, className = "" }: { sizes: string; priority?: boolean; className?: string }) {
+export function Cover({ book, sizes, priority = false, className = "" }: { book: Book; sizes: string; priority?: boolean; className?: string }) {
   const c = book.cover;
   if (c.src) {
     return (
@@ -18,7 +18,7 @@ export function Cover({ sizes, priority = false, className = "" }: { sizes: stri
   return (
     <div className={`cover cover-placeholder ${className}`} data-art-slot={c.slot} data-art-pending="true" role="img" aria-label={c.alt}>
       <span className="cover-title" aria-hidden="true">{book.displayTitle}</span>
-      <span className="cover-author" aria-hidden="true">{book.author.toUpperCase()}</span>
+      <span className="cover-author" aria-hidden="true">EMRYS CALLOW</span>
     </div>
   );
 }

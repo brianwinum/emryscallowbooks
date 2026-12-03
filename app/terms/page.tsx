@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 import { terms } from "@/content/legal";
-import { canonical } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
-// DRAFT — see content/legal.ts
-export const metadata: Metadata = { title: terms.title, alternates: canonical("/terms") };
+// DRAFT — see content/legal.ts (LAUNCH BLOCKER 5)
+export const metadata: Metadata = pageMeta({ title: terms.title, description: terms.intro, path: "/terms/", og: "seal" });
 
 export default function TermsPage() {
-  return <LegalPage title={terms.title} intro={terms.intro} sections={terms.sections} />;
+  return <LegalPage doc={terms} />;
 }

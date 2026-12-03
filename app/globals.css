@@ -1263,3 +1263,711 @@ a:hover {
     font-size: 17px;
   }
 }
+
+/* =====================================================================
+   MASTER REBUILD (2026-12-03) — footer system, entries, page furniture
+   ===================================================================== */
+.letters-copy {
+  margin: 0 0 32px;
+}
+
+/* ---------- footer system (§3.4) ---------- */
+.site-footer {
+  display: block;
+  border-top: 1px solid var(--footer-rule);
+  padding: 64px 56px 30px;
+  font: 400 15px var(--f-label);
+  color: var(--footer-text);
+  text-align: center;
+}
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+.footer-top a {
+  font: 500 13px var(--f-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--vellum);
+}
+.footer-top a:hover {
+  color: var(--gilt-line);
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  justify-content: center;
+  gap: 48px;
+  text-align: left;
+  padding: 34px 0;
+  border-top: 1px solid var(--footer-rule);
+  border-bottom: 1px solid var(--footer-rule);
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+.footer-cols h2 {
+  margin: 0 0 12px;
+  font: 500 12px var(--f-display);
+  letter-spacing: 0.32em;
+  color: var(--gilt);
+}
+.footer-cols ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  text-decoration: none;
+  color: var(--footer-text);
+}
+.footer-cols a:hover,
+.footer-bottom a:hover {
+  color: var(--vellum);
+  text-decoration: underline;
+  text-decoration-color: var(--oxblood-light);
+}
+.footer-promise {
+  margin: 28px auto 18px;
+  font: italic 19px/1.5 var(--f-body);
+  color: var(--vellum-dim);
+}
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.footer-bottom {
+  margin: 0;
+  font-size: 14px;
+}
+.footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--footer-text);
+  text-decoration: none;
+}
+.page-strip {
+  margin: 0;
+  padding: 22px 24px;
+  border-top: 1px solid var(--footer-rule);
+  text-align: center;
+  font: 400 14px/1.6 var(--f-label);
+  color: var(--footer-text);
+}
+.page-strip a {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+.page-strip a:hover {
+  color: var(--vellum);
+}
+.page-strip em {
+  font-family: var(--f-body);
+  font-size: 16px;
+}
+
+/* ---------- page heads, stamps, entries (ledger lines) ---------- */
+.page-head {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.page-head h1 {
+  margin: 0 0 22px;
+  font: 500 54px/1.1 var(--f-display);
+  letter-spacing: 0.05em;
+  color: var(--gilt);
+  text-wrap: balance;
+}
+.page-head .eyebrow a {
+  text-decoration: none;
+}
+.page-head > .seal,
+.page-head > .ring {
+  margin-bottom: 26px;
+}
+.page-line {
+  margin: 0 0 14px;
+  max-width: 760px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--vellum-bright);
+  text-wrap: balance;
+}
+.page-line-quiet {
+  font-style: italic;
+  color: var(--vellum-dim);
+}
+.stamp {
+  margin: 0 0 8px;
+  font: 500 12.5px/1.6 var(--f-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--footer-text);
+}
+.stamp a {
+  text-decoration: none;
+}
+.stamp a:hover {
+  color: var(--vellum);
+}
+.vellum .stamp {
+  color: var(--ink-soft);
+}
+.stamp-quiet {
+  color: var(--iron);
+  letter-spacing: 0.18em;
+}
+.stamp-keeping {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--oxblood-light);
+  color: var(--vellum);
+}
+.stamp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 16px;
+}
+.stamp-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+}
+.stamp-nav a[aria-current="page"] {
+  color: var(--vellum);
+  border-bottom-color: var(--oxblood-light);
+}
+.entries {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto 20px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-dark);
+}
+.entry {
+  padding: 30px 0 32px;
+  border-bottom: 1px solid var(--rule-dark);
+}
+.entry-title {
+  display: block;
+  margin: 2px 0 10px;
+  font: 500 30px/1.2 var(--f-display);
+  letter-spacing: 0.03em;
+  color: var(--gilt);
+}
+.entry-title a {
+  text-decoration: none;
+}
+.entry-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--oxblood-light);
+  text-underline-offset: 6px;
+}
+.entry-standfirst {
+  margin: 0 0 10px;
+  color: var(--vellum);
+  max-width: 720px;
+}
+.book-entry {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.book-entry.keeping {
+  grid-template-columns: 1fr;
+}
+.entry-cover {
+  display: block;
+}
+.entry-cover .cover-placeholder .cover-title {
+  font-size: 15px;
+}
+.entry-cover .cover-placeholder .cover-author {
+  font-size: 9px;
+}
+.series-books {
+  padding: 30px 0 0;
+}
+.series-books .entries {
+  margin-top: 40px;
+}
+.small-head {
+  margin: 0 0 18px;
+  font: 500 15px var(--f-display);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--vellum);
+}
+.empty-line {
+  font-style: italic;
+  color: var(--vellum-dim);
+}
+.letters-offer {
+  text-align: center;
+  padding: 60px 24px 90px;
+  margin: 0;
+}
+
+/* home: listen strip */
+.listen-strip {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 0;
+  text-align: center;
+  font: italic 21px/1.5 var(--f-body);
+  color: var(--vellum-dim);
+}
+.listen-link {
+  font: 600 13px var(--f-display);
+  font-style: normal;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--vellum);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+.listen-link:hover {
+  color: var(--gilt-line);
+}
+
+/* knot mark placeholder (engraved iron) */
+.knot {
+  border-style: double;
+  border-color: var(--iron);
+}
+
+/* book page: bibliographic block + forthcoming */
+.biblio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 34px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--rule-dark);
+  max-width: 560px;
+}
+.biblio dt {
+  font: 500 12px var(--f-label);
+  letter-spacing: 0.28em;
+  color: var(--iron);
+}
+.biblio dd {
+  margin: 2px 0 0;
+  font: 500 15px var(--f-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vellum);
+}
+.forthcoming {
+  font: 600 13px var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--vellum-dim);
+}
+.forthcoming-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px dashed var(--iron);
+  border-radius: 3px;
+}
+.vellum .forthcoming {
+  color: var(--ink-soft);
+}
+.content-note a {
+  text-decoration-color: var(--iron);
+  text-underline-offset: 4px;
+}
+
+/* about */
+.seal-large {
+  box-shadow: inset 0 4px 8px rgba(255, 200, 180, 0.25), inset 0 -8px 16px rgba(0, 0, 0, 0.6), 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+.about-intro .small-head {
+  margin: 0;
+}
+.press a {
+  text-decoration-color: var(--oxblood-light);
+}
+
+/* letters page */
+.carry {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  text-align: center;
+}
+.carry-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-dark);
+}
+.carry-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-dark);
+  font-size: 21px;
+  color: var(--vellum-bright);
+}
+.past {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0 0 100px;
+  text-align: center;
+}
+
+/* daybook post */
+.post-head {
+  text-align: center;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(74, 58, 42, 0.35);
+}
+.post-head h1 {
+  margin: 6px 0 16px;
+  font: 500 44px/1.12 var(--f-display);
+  letter-spacing: 0.04em;
+}
+.post-standfirst {
+  margin: 0;
+  font: italic 22px/1.5 var(--f-body);
+  color: var(--ink-soft);
+}
+.post-body.dropcap > p:first-of-type::first-letter {
+  float: left;
+  font: 500 4.2em/0.82 var(--f-display);
+  color: var(--oxblood);
+  padding: 0.06em 0.1em 0 0;
+}
+.pull {
+  margin: 28px 0 28px 2em;
+  padding: 4px 0 4px 22px;
+  border-left: 1px solid var(--iron-dark);
+  font-style: italic;
+  font-size: 22px;
+}
+.post-close {
+  width: min(880px, calc(100% - 48px));
+  margin: 60px auto 0;
+  text-align: center;
+  font: italic 21px var(--f-body);
+  color: var(--vellum-dim);
+}
+.rule {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--iron), transparent);
+  margin: 0 0 28px;
+}
+
+/* podcast */
+.podcast-head h1 {
+  letter-spacing: 0.1em;
+}
+.listen-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.episode-head h1 {
+  font-size: 44px;
+}
+.episode-audio {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto 24px;
+  text-align: center;
+}
+.episode-audio audio {
+  width: 100%;
+}
+.episode-desc {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto 50px;
+  text-align: center;
+  font-size: 22px;
+  color: var(--vellum-bright);
+}
+.transcript h2 {
+  font-size: 30px;
+}
+
+/* contact */
+.contact-panel {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 54px 68px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact-form label {
+  margin-top: 10px;
+  font: 500 13px var(--f-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.contact-form .letters-field {
+  width: 100%;
+}
+.contact-form textarea.letters-field {
+  resize: vertical;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.contact-form .btn-wax {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+.contact-form .btn-wax:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+}
+.contact-note {
+  margin: 6px 0 0;
+  font: italic 16px var(--f-body);
+  color: var(--ink-soft);
+}
+.contact-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.contact-success p {
+  margin: 0;
+  font-size: 26px;
+  outline: none;
+}
+.contact-direct,
+.routing {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 0;
+  text-align: center;
+}
+.contact-direct p,
+.routing p {
+  margin: 0 0 10px;
+}
+.routing strong {
+  font-weight: 500;
+  color: var(--vellum-bright);
+}
+
+/* content notes + editorial policy */
+.notes {
+  margin-bottom: 40px;
+  scroll-margin-top: 30px;
+}
+.notes h2 a {
+  text-decoration: none;
+}
+.note-groups {
+  margin: 20px 0 0;
+}
+.note-groups > div {
+  padding: 16px 0;
+  border-top: 1px solid rgba(74, 58, 42, 0.3);
+}
+.note-groups dt {
+  font: 500 13px var(--f-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.note-groups dd {
+  margin: 4px 0 0;
+}
+.future-line {
+  text-align: center;
+  font-style: italic;
+  color: var(--vellum-dim);
+  margin: 0 24px;
+}
+.policy h2.legal-h,
+.legal .prose-panel h2.legal-h {
+  margin: 34px 0 10px;
+  font: 500 22px var(--f-display);
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.policy-close {
+  margin-top: 30px;
+  font-style: italic;
+}
+.corrections {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* 404 */
+.not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 100px;
+  gap: 8px;
+}
+.not-found h1 {
+  margin: 24px 0 10px;
+  font: 500 48px/1.15 var(--f-display);
+  color: var(--gilt);
+}
+.not-found p {
+  margin: 0 24px;
+}
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px !important;
+}
+
+/* ---------- responsive (rebuild) ---------- */
+@media (max-width: 860px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .site-header ul {
+    gap: 26px;
+  }
+}
+@media (max-width: 720px) {
+  .site-header {
+    padding: 14px 16px;
+    justify-content: center;
+  }
+  .site-header nav {
+    width: 100%;
+  }
+  .site-header ul {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .site-header nav a {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 14px 2px;
+  }
+  .page-top {
+    padding-top: 150px;
+  }
+  .hero-text {
+    padding-top: 130px;
+  }
+  .book-grid {
+    padding-top: 150px;
+  }
+}
+@media (max-width: 380px) {
+  .site-header nav a {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+}
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 48px 20px 26px;
+  }
+  .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    text-align: center;
+  }
+  .page-head h1 {
+    font-size: 34px;
+  }
+  .page-line {
+    font-size: 19px;
+  }
+  .entry-title {
+    font-size: 24px;
+  }
+  .book-entry {
+    grid-template-columns: 96px 1fr;
+    gap: 20px;
+  }
+  .biblio {
+    gap: 12px 16px;
+  }
+  .biblio dd {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  .post-head h1,
+  .episode-head h1 {
+    font-size: 30px;
+  }
+  .contact-panel {
+    width: calc(100% - 32px);
+    padding: 34px 22px;
+  }
+  .not-found h1 {
+    font-size: 32px;
+  }
+  .listen-strip {
+    font-size: 18px;
+  }
+}
+/* override the 12-02 `.site-footer nav { display:flex }` rule */
+.site-footer nav.footer-cols {
+  display: grid;
+  gap: 48px;
+}
+.footer-cols a {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .site-footer nav.footer-cols {
+    gap: 22px;
+  }
+}
+@media (max-width: 480px) {
+  .book-entry {
+    grid-template-columns: 1fr;
+  }
+  .entry-cover {
+    width: 120px;
+  }
+}
+/* AA: small stamped text on the dark ground needs ≥4.5:1 (iron is 4.4) */
+.stamp-quiet,
+.biblio dt {
+  color: #8f8b83;
+}
