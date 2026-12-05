@@ -3,22 +3,30 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Seal } from "@/components/Marks";
 import { notFound as nf } from "@/content/pages";
-import { featuredBook, bookPath } from "@/content/catalogue";
-
-export const metadata = { title: "Not kept" };
 
 export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="page-top not-found">
-        <Seal size={120} className="seal-large" />
-        <h1>{nf.headline}</h1>
-        <p>{nf.line}</p>
-        <p className="nf-links">
-          <Link className="btn btn-wax" href="/">{nf.homeLink}</Link>
-          <Link className="btn btn-iron" href={bookPath(featuredBook())}>{nf.bookLink}</Link>
-        </p>
+      <main id="main">
+        <section className="band band-a nf" aria-labelledby="nf-h">
+          <div className="container">
+            <Seal size={120} />
+            <p className="eyebrow">{nf.eyebrow}</p>
+            <h1 id="nf-h" className="h1">
+              {nf.headline}
+            </h1>
+            <p className="italic-line">{nf.line}</p>
+            <div className="nf-ctas">
+              <Link className="btn btn-primary" href="/">
+                {nf.homeLink}
+              </Link>
+              <Link className="btn btn-ghost" href="/books/">
+                {nf.booksLink}
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Shell } from "@/components/Shell";
-import { LettersPanel } from "@/components/LettersPanel";
-import { DraftMark } from "@/components/DraftMark";
-import { podcastPage, formatDate } from "@/content/pages";
+import { Shell, Band } from "@/components/Shell";
+import { LettersBlock } from "@/components/LettersBlock";
+import { DraftMark, Slot } from "@/components/DraftMark";
+import { JsonLd } from "@/components/JsonLd";
+import { podcastPage, daybookIndex, formatDate } from "@/content/pages";
 import { SHOW_DRAFT_MARKERS } from "@/content/config";
 import { episodes, show, episodePath } from "@/content/podcast";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, episodeJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 /**
  * Episode pages exist only for published episodes. Pre-launch builds also
  * render the unrecorded seed episodes as template previews (unlisted,
- * marked) so the template — transcript block included — can be reviewed.
+ * marked, not in the sitemap) so the template can be reviewed.
  */
 export const generateStaticParams = () => episodes.filter((e) => e.published || SHOW_DRAFT_MARKERS).map((e) => ({ slug: e.slug }));
 
@@ -29,43 +31,51 @@ export default async function EpisodePage({ params }: { params: Promise<{ slug: 
   if (!e) notFound();
   return (
     <Shell current="podcast" updated={e.date ?? podcastPage.updated}>
-      <header className="page-head episode-head">
-        {!e.published && <DraftMark>Template preview · episode not recorded · unlisted</DraftMark>}
-        <p className="stamp">
-          <span>{show.displayName}</span>
-          <span aria-hidden="true"> · </span>
-          <span>{e.number}</span>
-          <span aria-hidden="true"> · </span>
-          <span>{e.pillar}</span>
-        </p>
-        <h1>{e.title}</h1>
-        <p className="stamp stamp-quiet">
-          {e.date ? <time dateTime={e.date}>{formatDate(e.date).toUpperCase()}</time> : <span>DATE AT RELEASE</span>}
-          <span aria-hidden="true"> · </span>
-          <span>{e.runtime ?? "RUNTIME AT RELEASE"}</span>
-        </p>
-      </header>
-      <section className="episode-audio" aria-label="Listen">
-        {e.audioUrl ? (
-          <audio controls preload="none" src={e.audioUrl}>
-            <a href={e.audioUrl}>Download the episode audio</a>
-          </audio>
-        ) : (
-          <p className="stamp stamp-quiet">AUDIO FROM THE HOST FEED AT RELEASE</p>
-        )}
-      </section>
-      <p className="episode-desc">{e.description}</p>
-      <article className="vellum prose-panel transcript" aria-labelledby="transcript-heading">
-        <h2 id="transcript-heading">Transcript</h2>
-        {e.transcript ? (
-          e.transcript.map((p, i) => <p key={i}>{p}</p>)
-        ) : (
-          <div className="draft-wrap">
-            <DraftMark>Transcript block · fills from the episode&apos;s full transcript at release</DraftMark>
+      <Band pad="head" labelledBy="ep-h">
+        <div className="measure-720">
+          <Link className="back" href="/podcast/">
+            {podcastPage.back}
+          </Link>
+          {!e.published && <DraftMark>Template preview · episode not recorded · unlisted</DraftMark>}
+          <div className="meta-row">
+            <span className="label">
+              {podcastPage.episodeLabel} {e.number}
+            </span>
+            <span className="stamp">{e.pillar}</span>
+            <span className="label">{e.date ? <time dateTime={e.date}>{formatDate(e.date)}</time> : <Slot>[date]</Slot>}</span>
+            <span className="label">{e.runtime ?? <Slot>[runtime]</Slot>}</span>
           </div>
-        )}
-      </article>
-      <LettersPanel id="letters" />
+          <h1 id="ep-h" className="h1">
+            {e.title}
+          </h1>
+          <p className="entry-standfirst">{e.description}</p>
+          <div className="player">
+            {e.audioUrl ? (
+              <audio controls preload="none" src={e.audioUrl}>
+                <a href={e.audioUrl}>Download the episode audio</a>
+              </audio>
+            ) : (
+              <>
+                <span className="label">{podcastPage.play}</span>
+                <span className="player-track" aria-hidden="true" />
+                <Slot>[audio from the host feed]</Slot>
+              </>
+            )}
+          </div>
+        </div>
+      </Band>
+      <Band b="b" labelledBy="tr-h">
+        <div className="measure-720">
+          <h2 id="tr-h" className="eyebrow">
+            {podcastPage.transcript}
+          </h2>
+          <div className="longform">
+            {e.transcript ? e.transcript.map((p, i) => <p key={i}>{p}</p>) : <p><Slot>[full transcript — every episode carries one]</Slot></p>}
+          </div>
+        </div>
+      </Band>
+      <LettersBlock headline={daybookIndex.footHeadline} />
+      {e.published && <JsonLd data={episodeJsonLd(e)} />}
     </Shell>
   );
 }

@@ -159,3 +159,18 @@ export function postingJsonLd(e: DaybookEntry) {
     isPartOf: { "@type": "Blog", name: "The Daybook", url: canonicalUrl("/blog/") },
   };
 }
+
+export function episodeJsonLd(e: import("@/content/podcast").Episode) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "PodcastEpisode",
+    name: e.title,
+    description: e.description,
+    url: canonicalUrl(episodePath(e)),
+    episodeNumber: e.number,
+    ...(e.date ? { datePublished: e.date } : {}),
+    ...(e.audioUrl ? { associatedMedia: { "@type": "MediaObject", contentUrl: e.audioUrl } } : {}),
+    partOfSeries: { "@type": "PodcastSeries", name: show.name, url: canonicalUrl("/podcast/") },
+    author: { "@type": "Person", "@id": AUTHOR_ID, name: "Emrys Callow" },
+  };
+}

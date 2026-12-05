@@ -1,5 +1,5 @@
 /**
- * THE BLACK LEDGER — podcast (MASTER handoff §5, §7.6).
+ * THE BLACK LEDGER — podcast (v3 handoff §4, §12).
  * Hosted on the house RSS.com pipeline. Episodes render from feed data
  * entered here. Seed episodes (titles/descriptions verbatim, §7.6) are not
  * recorded: `published: false` keeps them off the site until they land.
@@ -25,14 +25,12 @@ export type Episode = {
 export const show = {
   name: "The Black Ledger",
   displayName: "THE BLACK LEDGER",
-  eyebrow: "THE PODCAST OF BLACK BARROW PRESS",
+  eyebrow: "THE PODCAST",
   line: "The history behind the stories — the real Guard, the real emperors, and the period's real dead — taken up entry by entry.",
   announced: "Episodes begin at launch. Join the letters to hear when the first is live.",
-  listenStrip: "The Black Ledger — the history behind the stories.",
-  listenCta: "Listen",
   /** "announced" until the first episode is live; then "live". */
   state: "announced" as "announced" | "live",
-  /** Listen-on row appears only when the platform links are real (Apple Podcasts · Spotify · Amazon Music · RSS). */
+  /** Listen-on row (live state only): Apple Podcasts · Spotify · Amazon Music · RSS — added when the links are real. */
   platforms: [] as { label: string; href: string }[],
   /** Show art: painted, 3000×3000 exactly. PENDING. */
   art: { slot: "show-art", src: null as string | null, alt: "Show art for The Black Ledger: the Black Barrow seal before a barrow door at dusk." },

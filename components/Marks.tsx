@@ -1,19 +1,23 @@
+import { ArtSlot } from "./ArtSlot";
+
 /**
- * PLACEHOLDER MARKS. The mound-and-door imprint seal and the Rune-Bound knot
- * mark are CSS stand-ins. Final marks must be engraved/wax artwork, never
- * flat geometry (§2) — replace these with the supplied art, same sizes.
+ * PLACEHOLDER MARKS. The mound-and-door seal (engraved/wax rendering) and the
+ * series marks are art slots awaiting the painted files (v3 §2, DESIGN-SPEC §4).
  */
-export function Seal({ size = 46, className = "" }: { size?: number; className?: string }) {
+export const SEAL = { slot: "seal", src: null as string | null, alt: "" };
+
+export function Seal({ size, label, className = "" }: { size: number; label?: string; className?: string }) {
   return (
-    <span className={`seal ${className}`} style={{ ["--s" as string]: `${size}px` }} aria-hidden="true">
-      <span className="seal-mound">
-        <span className="seal-door" />
-      </span>
+    <span className={`mark ${className}`} style={{ width: size, height: size }} aria-hidden="true">
+      <ArtSlot art={SEAL} round sizes={`${size}px`} label={label ?? (size >= 90 ? "SEAL" : undefined)} />
     </span>
   );
 }
 
-/** Rune-Bound knot mark (engraved style). PLACEHOLDER: iron ring stand-in. */
-export function Knot({ size = 54 }: { size?: number }) {
-  return <span className="ring knot" data-mark="knot-pending" style={{ ["--s" as string]: `${size}px` }} aria-hidden="true" />;
+export function SeriesMark({ art, size }: { art: { slot: string; src: string | null; alt: string }; size: number }) {
+  return (
+    <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
+      <ArtSlot art={{ ...art, alt: "" }} round sizes={`${size}px`} label={size >= 60 ? "SERIES MARK" : undefined} />
+    </span>
+  );
 }

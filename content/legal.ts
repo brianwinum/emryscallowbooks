@@ -1,5 +1,5 @@
 /**
- * DRAFT — the legal trio: Privacy, Terms, Accessibility (MASTER handoff §7.13).
+ * DRAFT — the legal trio: Privacy, Terms, Accessibility (v3 handoff §18).
  * Scaffolded on the house legal recipe, adapted to this line's facts: Vercel
  * hosting, Purelymail mailboxes, the house Mautic sending (via Amazon SES),
  * cookie-free analytics, New York governing law, the letters cadence as it

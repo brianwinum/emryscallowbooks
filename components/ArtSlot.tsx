@@ -1,31 +1,44 @@
 import Image from "next/image";
 
-type Art = { slot: string; src: string | null; alt: string };
+export type Art = { slot: string; src: string | null; alt: string };
 
 /**
- * A named slot for painted art. Until the final painting is supplied the slot
- * renders the mockup's placeholder treatment (decorative, hidden from
- * assistive tech). When `src` is set, the painting is served through
- * next/image: responsive sizes, AVIF/WebP, lazy below the fold, `priority`
- * for the hero. Final paintings drop in without layout change.
+ * A named slot for painted art (v3 DESIGN-SPEC § Art slots). Until the
+ * painting is supplied it renders the mockup's placeholder — diagonal stripes
+ * with a monospace label naming the slot — so the gap is unmistakable.
+ * When `src` is set the painting is served through next/image (responsive,
+ * AVIF/WebP, lazy unless `priority`). No text is ever baked into art.
  */
 export function ArtSlot({
   art,
+  label,
   sizes,
   priority = false,
   className = "",
+  round = false,
 }: {
   art: Art;
+  label?: string;
   sizes: string;
   priority?: boolean;
   className?: string;
+  round?: boolean;
 }) {
+  const cls = `art ${round ? "art-round" : ""} ${className}`;
   if (art.src) {
     return (
-      <div className={`art ${className}`} data-art-slot={art.slot}>
+      <div className={cls} data-art-slot={art.slot}>
         <Image src={art.src} alt={art.alt} fill sizes={sizes} priority={priority} style={{ objectFit: "cover" }} />
       </div>
     );
   }
-  return <div className={`art art-placeholder ${className}`} data-art-slot={art.slot} data-art-pending="true" aria-hidden="true" />;
+  return (
+    <div className={`${cls} ph`} data-art-slot={art.slot} data-art-pending="true" role={art.alt ? "img" : undefined} aria-label={art.alt || undefined} aria-hidden={art.alt ? undefined : true}>
+      {label && (
+        <span className="ph-label" aria-hidden="true">
+          {label}
+        </span>
+      )}
+    </div>
+  );
 }

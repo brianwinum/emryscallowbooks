@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { cinzel, garamond, alegreya } from "@/lib/fonts";
+import { gloock, spectral, barlow } from "@/lib/fonts";
 import { SITE_URL, SITE_LIVE } from "@/content/config";
 import { seo } from "@/content/pages";
 import { ogImages } from "@/lib/seo";
@@ -19,11 +19,17 @@ export const metadata: Metadata = {
   robots: SITE_LIVE ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#14110e", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0B0B0D", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${garamond.variable} ${alegreya.variable}`}>
+    <html lang="en" className={`${gloock.variable} ${spectral.variable} ${barlow.variable}`}>
+      <head>
+        {/* Without JavaScript the full nav shows; the MENU toggle needs JS. */}
+        <noscript>
+          <style>{`.menu-btn{display:none!important}.nav-desktop{display:flex!important;flex-wrap:wrap}`}</style>
+        </noscript>
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

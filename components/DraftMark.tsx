@@ -1,6 +1,6 @@
 import { SHOW_DRAFT_MARKERS } from "@/content/config";
 
-/** Visible review flag on non-production builds only (never on production). */
+/** Review annotation (the mockups' dashed yellow chip). Pre-launch builds only; never on the live site. */
 export function DraftMark({ children }: { children: React.ReactNode }) {
   if (!SHOW_DRAFT_MARKERS) return null;
   return (
@@ -8,4 +8,10 @@ export function DraftMark({ children }: { children: React.ReactNode }) {
       {children}
     </span>
   );
+}
+
+/** A "[date]"-style empty slot, visible only pre-launch. */
+export function Slot({ children }: { children: React.ReactNode }) {
+  if (!SHOW_DRAFT_MARKERS) return null;
+  return <span className="slot">{children}</span>;
 }

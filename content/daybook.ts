@@ -1,15 +1,18 @@
 /**
- * THE DAYBOOK — journal entries (MASTER handoff §5, §7.5).
- * Seed entries: number, stamp, title and standfirst verbatim from §7.5.
- * PENDING: entry dates are set when each entry publishes (not invented);
- * bodies are content tasks — Nº 1's opening was "supplied in the design
- * record" but is not in the package. `body: null` renders the template head
- * and standfirst only, with a pre-launch marker.
+ * THE DAYBOOK — journal entries (v3 handoff §4, §11).
+ * Number, stamp, title, standfirst verbatim from §11.1. Reading times come
+ * from the mockup brief (placeholders until each entry's final length).
+ * Dates are null until each entry publishes — never invented.
+ *
+ * status: "approved" ships; "draft" is built in place and flagged (v3 §20
+ * approval) — it must not ship until approved; "pending" has no text yet
+ * (shown on the archive, no entry page).
  */
+import { entryNorthmen, entryBasil } from "./entries";
 
 export type DaybookStamp = "the-history" | "the-craft" | "the-house";
 
-export const stamps: Record<DaybookStamp, { label: string; note?: string }> = {
+export const stamps: Record<DaybookStamp, { label: string }> = {
   "the-history": { label: "THE HISTORY" },
   // Spoiler-fenced by rule: a Craft entry never gives away a book's turns.
   "the-craft": { label: "THE CRAFT" },
@@ -18,53 +21,64 @@ export const stamps: Record<DaybookStamp, { label: string; note?: string }> = {
 
 export type DaybookEntry = {
   number: number;
-  /** ISO date; null until published (never invented). */
+  slug: string;
   date: string | null;
+  updated: string | null;
   stamp: DaybookStamp;
   title: string;
   standfirst: string;
-  /** Paragraphs; a paragraph starting with "> " renders as a pull-quote ledger excerpt. */
+  readingTime: string;
+  /** Paragraphs; a paragraph starting with "> " renders as a pull-quote. */
   body: string[] | null;
-  slug: string;
-  updated: string | null;
+  status: "approved" | "draft" | "pending";
 };
 
 export const daybook: DaybookEntry[] = [
   {
     number: 1,
+    slug: "the-emperors-northmen",
     date: null,
+    updated: null,
     stamp: "the-history",
     title: "The Emperor's Northmen",
     standfirst:
       "Who the Varangian Guard were, why an emperor trusted foreigners with his life, and what three centuries of that trust did to the men who held it.",
-    body: null,
-    slug: "the-emperors-northmen",
-    updated: null,
+    readingTime: "5 min read",
+    body: entryNorthmen,
+    status: "approved",
   },
   {
     number: 2,
+    slug: "basil-the-accountant",
     date: null,
+    updated: null,
     stamp: "the-history",
     title: "Basil the Accountant",
     standfirst:
       "Basil II kept the empire the way the Bound keep their book: everything entered, everything priced, nothing forgiven. On the most frightening bookkeeper ever to wear a crown.",
-    body: null,
-    slug: "basil-the-accountant",
-    updated: null,
+    readingTime: "4 min read",
+    body: entryBasil,
+    status: "draft",
   },
   {
     number: 3,
+    slug: "why-the-runes-cost-memories",
     date: null,
+    updated: null,
     stamp: "the-craft",
     title: "Why the Runes Cost Memories",
     standfirst: "The binding needed a price a long-lived man would actually feel. On building a magic system out of bookkeeping.",
+    readingTime: "4 min read",
     body: null,
-    slug: "why-the-runes-cost-memories",
-    updated: null,
+    status: "pending",
   },
 ];
 
-export const entriesNewestFirst = () => [...daybook].sort((a, b) => b.number - a.number);
-export const getEntry = (slug: string) => daybook.find((e) => e.slug === slug);
+/** On the live site only approved entries list; pre-launch builds show all, flagged. */
+import { SHOW_DRAFT_MARKERS } from "./config";
+export const visibleEntries = () => daybook.filter((e) => e.status === "approved" || SHOW_DRAFT_MARKERS);
+export const entriesNewestFirst = () => [...visibleEntries()].sort((a, b) => b.number - a.number);
+export const hasPage = (e: DaybookEntry) => !!e.body && (e.status === "approved" || SHOW_DRAFT_MARKERS);
+export const getEntry = (slug: string) => daybook.find((e) => e.slug === slug && hasPage(e));
 export const entryPath = (e: DaybookEntry) => `/blog/${e.slug}/`;
 export const numberStamp = (n: number) => `Nº ${n}`;

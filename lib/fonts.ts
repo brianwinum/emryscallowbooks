@@ -1,5 +1,6 @@
-import { Cinzel, EB_Garamond, Alegreya_Sans } from "next/font/google";
+import { Gloock, Spectral, Barlow_Condensed } from "next/font/google";
 
-export const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-display", display: "swap" });
-export const garamond = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--f-body", display: "swap" });
-export const alegreya = Alegreya_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--f-label", display: "swap" });
+/** Self-hosted at build by next/font — no runtime calls to a third party (cookie-free site). */
+export const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--f-display", display: "swap" });
+export const spectral = Spectral({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--f-body", display: "swap" });
+export const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-label", display: "swap" });

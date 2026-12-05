@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { PageStrip } from "@/components/PageStrip";
-import { ArtSlot } from "@/components/ArtSlot";
+import { Shell, Band } from "@/components/Shell";
 import { Cover } from "@/components/Cover";
-import { Knot } from "@/components/Marks";
 import { BuyLink } from "@/components/BuyLink";
-import { LettersPanel } from "@/components/LettersPanel";
+import { LettersBlock } from "@/components/LettersBlock";
+import { DraftMark } from "@/components/DraftMark";
 import { Rich, plain } from "@/components/Rich";
 import { JsonLd } from "@/components/JsonLd";
 import { bookPage } from "@/content/pages";
@@ -37,75 +34,86 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
   const b = getBook((await params).slug);
   if (!b || !b.published) notFound();
   const bib = b.biblio;
+  const L = bookPage.biblio;
   return (
-    <>
-      <section className="book-hero" aria-labelledby="book-title">
-        <ArtSlot art={b.pageArt} sizes="100vw" priority />
-        <div className="book-scrim" aria-hidden="true" />
-        <SiteHeader current="book" />
-        <div className="book-grid">
-          <Cover book={b} sizes="(max-width: 640px) 220px, (max-width: 1100px) 320px, 400px" priority />
-          <div className="book-info">
+    <Shell current="books" updated={bookPage.updated}>
+      <Band pad="head" labelledBy="book-h">
+        <div className="book-top">
+          <Cover book={b} sizes="(max-width: 760px) 240px, 380px" priority />
+          <div>
             <p className="eyebrow">{positionStamp(b)}</p>
-            <h1 id="book-title">{b.displayTitle}</h1>
-            <p className="book-tagline">{b.hook}</p>
-            <div className="book-blurb">
+            <h1 id="book-h" className="h1">
+              {b.title}
+            </h1>
+            <p className="book-hook">{b.hook}</p>
+            <div className="book-desc">
               {b.description.map((p) => (
-                <p key={p.slice(0, 24)}>
+                <p key={p.slice(0, 32)}>
                   <Rich text={p} />
                 </p>
               ))}
             </div>
             <div className="book-buy">
-              <BuyLink book={b} className="btn btn-wax">
-                {bookPage.buyCta}
-              </BuyLink>
+              <BuyLink book={b}>{bookPage.buyCta}</BuyLink>
+              {!bib.asin && <DraftMark>ASIN assigned at publication (launch blocker 2) · buy button appears then</DraftMark>}
             </div>
             <dl className="biblio">
-              <div><dt>FORMAT</dt><dd>{bib.format}</dd></div>
-              <div><dt>PUBLISHER</dt><dd>{bib.publisher}</dd></div>
-              <div><dt>LANGUAGE</dt><dd>{bib.language}</dd></div>
-              <div><dt>PRICE</dt><dd>{bib.price}</dd></div>
+              <div>
+                <dt>{L.format} — </dt>
+                <dd>{bib.format}</dd>
+              </div>
+              <div>
+                <dt>{L.publisher} — </dt>
+                <dd>{bib.publisher}</dd>
+              </div>
+              <div>
+                <dt>{L.language} — </dt>
+                <dd>{bib.language}</dd>
+              </div>
+              <div>
+                <dt>{L.price} — </dt>
+                <dd>{bib.price}</dd>
+              </div>
             </dl>
           </div>
         </div>
-      </section>
+      </Band>
 
-      <main id="main">
-        <article className="vellum excerpt" aria-labelledby="excerpt-heading">
-          <header>
-            <p className="eyebrow">{bookPage.excerptEyebrow}</p>
-            <h2 id="excerpt-heading">{bookPage.excerptHeading}</h2>
-          </header>
-          <div className="excerpt-body">
-            {b.excerpt.map((p, i) => (
-              <p key={i}>
+      <Band b="b" labelledBy="excerpt-h">
+        <div className="measure-720">
+          <p className="eyebrow">{bookPage.excerptEyebrow}</p>
+          <h2 id="excerpt-h" className="h2" style={{ marginBottom: 36 }}>
+            {bookPage.excerptHeading}
+          </h2>
+          <div className="longform">
+            {b.excerpt.map((p) => (
+              <p key={p.slice(0, 40)}>
                 <Rich text={p} />
               </p>
             ))}
           </div>
-          <p className="excerpt-more">
-            <BuyLink book={b} className="text-link">
+          <div className="excerpt-end">
+            <BuyLink book={b} variant="link">
               {bookPage.excerptCta}
             </BuyLink>
-          </p>
-        </article>
+          </div>
+        </div>
+      </Band>
 
-        <section className="closing" aria-label="About this book">
-          <p className="content-note">
-            <Link href={`/content-notes/#${b.contentNotesAnchor}`}>{b.contentsLine}</Link>
-          </p>
-          <Knot size={42} />
-          <p className="series-line">
-            <Rich text={b.footLine} />
-          </p>
-        </section>
+      <Band pad="compact" label="Contents">
+        <p className="eyebrow">{bookPage.contentsEyebrow}</p>
+        <p className="contents-line">
+          <Link className="ulink" href={`/content-notes/#${b.contentNotesAnchor}`}>
+            {b.contentsLine}
+          </Link>
+        </p>
+        <p className="italic-line" style={{ marginTop: 28, maxWidth: 760, color: "var(--bone-soft)" }}>
+          <Rich text={b.footLine} />
+        </p>
+      </Band>
 
-        <LettersPanel id="letters" />
-      </main>
-      <PageStrip updated={bookPage.updated} />
-      <SiteFooter />
+      <LettersBlock band="b" />
       <JsonLd data={bookJsonLd(b)} />
-    </>
+    </Shell>
   );
 }
