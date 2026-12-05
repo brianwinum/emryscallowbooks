@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Shell, Band } from "@/components/Shell";
-import { DraftMark } from "@/components/DraftMark";
 import { editorial, formatDate } from "@/content/pages";
 import { config, AUTHOR_MAILBOX } from "@/content/config";
 import { pageMeta } from "@/lib/seo";
@@ -17,7 +16,6 @@ export default function EditorialPolicy() {
         <p className="lead" style={{ marginTop: 20 }}>
           {editorial.standfirst}
         </p>
-        {!config.editorialPolicyApproved && <DraftMark>Draft · approval needed before it ships (§20)</DraftMark>}
       </Band>
       <Band b="b" label="The policy">
         <div className="measure-760" style={{ marginLeft: 0 }}>

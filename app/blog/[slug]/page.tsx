@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Shell, Band } from "@/components/Shell";
 import { LettersBlock } from "@/components/LettersBlock";
-import { DraftMark, Slot } from "@/components/DraftMark";
 import { Rich } from "@/components/Rich";
 import { JsonLd } from "@/components/JsonLd";
 import { daybookIndex, formatDate } from "@/content/pages";
@@ -37,14 +36,17 @@ export default async function EntryPage({ params }: { params: Promise<{ slug: st
             <Link className="stamp" href={`/blog/category/${e.stamp}/`}>
               {stamps[e.stamp].label}
             </Link>
-            <span className="label">{e.date ? <time dateTime={e.date}>{formatDate(e.date)}</time> : <Slot>[date]</Slot>}</span>
+            {e.date && (
+              <span className="label">
+                <time dateTime={e.date}>{formatDate(e.date)}</time>
+              </span>
+            )}
             <span className="label">{e.readingTime}</span>
           </div>
           <h1 id="entry-h" className="h1">
             {e.title}
           </h1>
           <p className="entry-standfirst">{e.standfirst}</p>
-          {e.status === "draft" && <DraftMark>Draft · awaiting owner approval before it ships (§20)</DraftMark>}
         </div>
       </Band>
       <Band b="b" label="Entry">

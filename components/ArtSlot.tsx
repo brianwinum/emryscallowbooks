@@ -16,6 +16,7 @@ export function ArtSlot({
   priority = false,
   className = "",
   round = false,
+  position = "center",
 }: {
   art: Art;
   label?: string;
@@ -23,12 +24,14 @@ export function ArtSlot({
   priority?: boolean;
   className?: string;
   round?: boolean;
+  /** CSS object-position for the crop (focal point). */
+  position?: string;
 }) {
   const cls = `art ${round ? "art-round" : ""} ${className}`;
   if (art.src) {
     return (
       <div className={cls} data-art-slot={art.slot}>
-        <Image src={art.src} alt={art.alt} fill sizes={sizes} priority={priority} style={{ objectFit: "cover" }} />
+        <Image src={art.src} alt={art.alt} fill sizes={sizes} priority={priority} style={{ objectFit: "cover", objectPosition: position }} />
       </div>
     );
   }

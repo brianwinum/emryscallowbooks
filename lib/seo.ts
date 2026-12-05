@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL, PRESS_URL } from "@/content/config";
-import { about } from "@/content/pages";
+import { about, home } from "@/content/pages";
 import { type Book, getSeries, bookPath, seriesPath, amazonHref } from "@/content/catalogue";
 import { show, publishedEpisodes, episodePath } from "@/content/podcast";
 import { entriesNewestFirst, entryPath, type DaybookEntry } from "@/content/daybook";
@@ -20,6 +20,7 @@ export function ogImages(kind: OgKind, book?: Book): OgImage[] {
     case "show":
       return [{ url: show.art.src ?? "/og/show-placeholder.png", width: show.art.src ? 3000 : 1200, height: show.art.src ? 3000 : 1200, alt: show.art.alt }];
     case "home":
+      if (home.hero.art.src) return [{ url: home.hero.art.src, width: 1741, height: 979, alt: home.hero.art.alt }];
       return [{ url: "/og/home-placeholder.png", width: 1200, height: 630, alt: "Emrys Callow — historical fiction and horror from Black Barrow Press." }];
     default:
       return [{ url: "/og/seal-placeholder.png", width: 1200, height: 630, alt: "The Black Barrow Press seal." }];

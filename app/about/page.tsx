@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell, Band } from "@/components/Shell";
 import { Seal } from "@/components/Marks";
-import { DraftMark } from "@/components/DraftMark";
 import { Rich } from "@/components/Rich";
 import { JsonLd } from "@/components/JsonLd";
 import { about } from "@/content/pages";
@@ -17,7 +16,7 @@ export default function AboutPage() {
     <Shell current="about" updated={about.updated}>
       <Band pad="head" labelledBy="about-h">
         <div className="about-top">
-          <Seal size={260} className="about-seal" label="THE SEAL" />
+          <Seal size={260} className="about-seal" />
           <div>
             <p className="eyebrow">{about.eyebrow}</p>
             <h1 id="about-h" className="h1">
@@ -32,7 +31,6 @@ export default function AboutPage() {
           <p className="eyebrow">{about.research.eyebrow}</p>
           <h2 id="research-h" className="h-sub" style={{ marginBottom: 24 }}>
             {about.research.heading}{" "}
-            {!config.researchApproved && <DraftMark>Proposed · approval needed (§20)</DraftMark>}
           </h2>
           {about.research.paragraphs.map((p) => (
             <p key={p.slice(0, 30)} className="body" style={{ marginBottom: 18 }}>

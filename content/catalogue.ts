@@ -99,7 +99,7 @@ export const series: Series[] = [
     // Book 2 is "in the keeping" (Book page foot line, §9). Line from the mockup brief — owner to confirm.
     keeping: [{ position: 2, line: "The Bound who survived the winter carry its debts with them." }],
     mark: { slot: "mark-rune-bound", src: null, alt: "The Rune-Bound mark." },
-    art: { slot: "series-art-rune-bound", src: null, alt: "A painted view of Constantinople in 988 by evening light, domes and sea walls under a heavy sky." },
+    art: { slot: "series-art-rune-bound", src: "/art/series-art-rune-bound.jpg", alt: "A painting of Constantinople by moonlight: six cloaked Northmen with shields and spears cross a rooftop above the lamplit city, the harbour and a great domed church beyond." },
   },
 ];
 
@@ -111,7 +111,7 @@ export const books: Book[] = [
     series: "the-rune-bound",
     position: 1,
     published: true,
-    cover: { slot: "cover-the-night-charter", src: null, width: 1600, height: 2560, alt: "Cover of The Night Charter by Emrys Callow." },
+    cover: { slot: "cover-the-night-charter", src: "/covers/the-night-charter.jpg", width: 1600, height: 2560, alt: "Cover of The Night Charter by Emrys Callow." },
     hook: "The dead were a practical problem.",
     featuredHeadline: "THE DEAD WERE A PRACTICAL PROBLEM.",
     featuredBlurb: [

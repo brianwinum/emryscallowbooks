@@ -78,8 +78,8 @@ export const home = {
     secondaryCta: "GET THE LETTERS",
     art: {
       slot: "hero-barrow-door",
-      src: null as string | null,
-      alt: "A painted barrow door set into a dark hillside at dusk, the last light low behind the mound.",
+      src: "/art/hero-barrow-door.png" as string | null,
+      alt: "A painted barrow at dusk: a stone doorway set into a grassy mound, a raven on the lintel, cold light inside the open door, standing stones and a misty valley under a red sunset.",
     },
   },
   latest: { eyebrow: "THE LATEST BOOK", cta: "READ THE NIGHT CHARTER" },

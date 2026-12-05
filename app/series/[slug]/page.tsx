@@ -20,7 +20,10 @@ export const generateStaticParams = () => announcedSeries().map((s) => ({ slug: 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getSeries((await params).slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.name} — Series`, description: s.promise, path: seriesPath(s) });
+  const meta = pageMeta({ title: `${s.name} — Series`, description: s.promise, path: seriesPath(s) });
+  // OG: the series painting slot (v3 §8), else the seal default.
+  if (s.art.src) meta.openGraph = { ...meta.openGraph, images: [{ url: s.art.src, width: 2560, height: 1600, alt: s.art.alt }] };
+  return meta;
 }
 
 export default async function SeriesPage({ params }: { params: Promise<{ slug: string }> }) {

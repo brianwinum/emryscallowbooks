@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, config } from "@/content/config";
 import { books, announcedSeries, bookPath, seriesPath } from "@/content/catalogue";
-import { daybook, stamps, entryPath, hasPage } from "@/content/daybook";
+import { daybook, stamps, entryPath, isListed } from "@/content/daybook";
 import { publishedEpisodes, episodePath } from "@/content/podcast";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...books.filter((b) => b.published).map(bookPath),
     "/blog/",
     ...Object.keys(stamps).map((s) => `/blog/category/${s}/`),
-    ...daybook.filter(hasPage).map(entryPath),
+    ...daybook.filter(isListed).map(entryPath),
     "/podcast/",
     ...publishedEpisodes().map(episodePath),
     "/about/",

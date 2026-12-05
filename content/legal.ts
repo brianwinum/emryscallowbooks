@@ -6,23 +6,26 @@
  * actually runs, no postal address.
  *
  * NOT FINAL: the owner confirms all three texts before launch
- * (config.legalApproved — LAUNCH BLOCKER 5). Values in [square brackets] are
+ * (config.legalApproved — LAUNCH BLOCKER 5). Values held in PENDING are
  * PENDING slots — never fill them with guesses.
  */
 import { AUTHOR_MAILBOX } from "./config";
+import { formatDate } from "./pages";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[]; updated: string };
 
 export const PENDING = {
-  effectiveDate: "[EFFECTIVE DATE — set at launch]",
+  /** Set at launch (YYYY-MM-DD). Null = the "Effective …" sentence is held, never a literal placeholder. */
+  effectiveDate: null as string | null,
 };
+const effective = () => (PENDING.effectiveDate ? ` Effective ${formatDate(PENDING.effectiveDate)}.` : "");
 
-const LEGAL_UPDATED = "2026-12-03";
+const LEGAL_UPDATED = "2026-12-05";
 
 export const privacy: LegalDoc = {
   title: "Privacy",
-  intro: `This notice explains what Black Barrow Press collects through emryscallowbooks.com and what it does with it. Effective ${PENDING.effectiveDate}.`,
+  intro: `This notice explains what Black Barrow Press collects through emryscallowbooks.com and what it does with it.${effective()}`,
   updated: LEGAL_UPDATED,
   sections: [
     {
@@ -73,7 +76,7 @@ export const privacy: LegalDoc = {
 
 export const terms: LegalDoc = {
   title: "Terms",
-  intro: `These terms govern your use of emryscallowbooks.com, published by Black Barrow Press. Effective ${PENDING.effectiveDate}.`,
+  intro: `These terms govern your use of emryscallowbooks.com, published by Black Barrow Press.${effective()}`,
   updated: LEGAL_UPDATED,
   sections: [
     {
@@ -113,7 +116,7 @@ export const terms: LegalDoc = {
 
 export const accessibility: LegalDoc = {
   title: "Accessibility",
-  intro: `Black Barrow Press wants emryscallowbooks.com to be usable by every reader. Effective ${PENDING.effectiveDate}.`,
+  intro: `Black Barrow Press wants emryscallowbooks.com to be usable by every reader.${effective()}`,
   updated: LEGAL_UPDATED,
   sections: [
     {

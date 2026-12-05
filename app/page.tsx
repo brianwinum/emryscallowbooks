@@ -8,7 +8,6 @@ import { Cover } from "@/components/Cover";
 import { Seal, SeriesMark } from "@/components/Marks";
 import { LettersBlock } from "@/components/LettersBlock";
 import { JoinForm } from "@/components/JoinForm";
-import { DraftMark, Slot } from "@/components/DraftMark";
 import { Rich } from "@/components/Rich";
 import { NoBreakWords } from "@/components/NoBreakWords";
 import { JsonLd } from "@/components/JsonLd";
@@ -40,7 +39,7 @@ export default function Home() {
         {/* 1 — hero */}
         <section className="hero" aria-labelledby="hero-name">
           <div className="hero-art">
-            <ArtSlot art={home.hero.art} sizes="61vw" priority label="HERO ART · barrow-door painting · wide crop" />
+            <ArtSlot art={home.hero.art} sizes="(max-width: 760px) 100vw, 61vw" priority position="62% 42%" label="HERO ART · barrow-door painting · wide crop" />
           </div>
           <div className="hero-fade" aria-hidden="true" />
           <div className="container">
@@ -52,7 +51,6 @@ export default function Home() {
                 ))}
               </h1>
               {config.tagline && <p className="hero-tagline">{config.tagline}</p>}
-              {config.tagline && !config.taglineApproved && <DraftMark>Tagline pending · owner choosing (launch blocker 1)</DraftMark>}
               <p className="hero-desc">{home.hero.descriptor}</p>
               <div className="hero-ctas">
                 <a className="btn btn-primary" href="#latest">
@@ -190,11 +188,11 @@ export default function Home() {
                   </div>
                   <h3 className="h-card">{hasPage(e) ? <Link href={entryPath(e)}>{e.title}</Link> : e.title}</h3>
                   <p className="body">{e.standfirst}</p>
-                  {e.status === "draft" && <DraftMark>Draft · awaiting approval</DraftMark>}
-                  {e.status === "pending" && <DraftMark>Text not yet supplied</DraftMark>}
-                  <p className="card-foot">
-                    {home.daybook.updated} {e.updated ? <time dateTime={e.updated}>{formatDate(e.updated)}</time> : <Slot>[date]</Slot>}
-                  </p>
+                  {e.updated && (
+                    <p className="card-foot">
+                      {home.daybook.updated} <time dateTime={e.updated}>{formatDate(e.updated)}</time>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

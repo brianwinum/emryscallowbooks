@@ -9,7 +9,7 @@ export const SEAL = { slot: "seal", src: null as string | null, alt: "" };
 export function Seal({ size, label, className = "" }: { size: number; label?: string; className?: string }) {
   return (
     <span className={`mark ${className}`} style={{ width: size, height: size }} aria-hidden="true">
-      <ArtSlot art={SEAL} round sizes={`${size}px`} label={label ?? (size >= 90 ? "SEAL" : undefined)} />
+      <ArtSlot art={SEAL} round sizes={`${size}px`} label={label} />
     </span>
   );
 }
@@ -17,7 +17,7 @@ export function Seal({ size, label, className = "" }: { size: number; label?: st
 export function SeriesMark({ art, size }: { art: { slot: string; src: string | null; alt: string }; size: number }) {
   return (
     <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
-      <ArtSlot art={{ ...art, alt: "" }} round sizes={`${size}px`} label={size >= 60 ? "SERIES MARK" : undefined} />
+      <ArtSlot art={{ ...art, alt: "" }} round sizes={`${size}px`}  />
     </span>
   );
 }

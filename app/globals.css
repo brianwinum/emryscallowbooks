@@ -402,22 +402,6 @@ textarea.field {
   height: auto;
 }
 
-/* ---------- review annotations (pre-launch only) ---------- */
-.draft-mark {
-  display: inline-block;
-  margin: 10px 0 0;
-  padding: 3px 8px;
-  border: 1px dashed #c9a227;
-  color: #d9b84a;
-  font: 500 11px/1.5 ui-monospace, Menlo, monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.slot {
-  font: 500 12px ui-monospace, Menlo, monospace;
-  color: var(--bone-muted);
-}
-
 /* ---------- header ---------- */
 .site-header {
   position: relative;
@@ -778,7 +762,7 @@ textarea.field {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 .card {

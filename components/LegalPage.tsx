@@ -1,5 +1,4 @@
 import { Shell, Band } from "./Shell";
-import { DraftMark } from "./DraftMark";
 import type { LegalDoc } from "@/content/legal";
 import { legalPage } from "@/content/pages";
 import { config } from "@/content/config";
@@ -10,7 +9,6 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
       <Band pad="head">
         <p className="eyebrow">{legalPage.eyebrow}</p>
         <h1 className="h1">{doc.title}</h1>
-        {!config.legalApproved && <DraftMark>Scaffolded draft · owner confirms final text (§20)</DraftMark>}
       </Band>
       <Band b="b">
         <div className="measure-760">

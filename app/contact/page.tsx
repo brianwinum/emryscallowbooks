@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Shell, Band } from "@/components/Shell";
 import { ContactForm } from "@/components/ContactForm";
-import { DraftMark } from "@/components/DraftMark";
 import { contact } from "@/content/pages";
 import { config, AUTHOR_MAILBOX, PRESS_URL } from "@/content/config";
 import { pageMeta } from "@/lib/seo";
@@ -30,7 +29,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 {AUTHOR_MAILBOX}
               </a>
             </p>
-            {!config.authorMailboxLive && <DraftMark>Mailbox not yet live (launch blocker 3)</DraftMark>}
             <p className="body">{contact.replies}</p>
             <hr className="rule" />
             <h2 className="eyebrow">{contact.routingHeading}</h2>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell, Band } from "@/components/Shell";
-import { DraftMark } from "@/components/DraftMark";
 import { contentNotesPage } from "@/content/pages";
 import { config, AUTHOR_MAILBOX } from "@/content/config";
 import { allBooksInOrder, bookPath, positionStamp } from "@/content/catalogue";
@@ -28,7 +27,6 @@ export default function ContentNotes() {
               <h2 id={`notes-${b.slug}`} className="h-title" style={{ fontSize: 30 }}>
                 {b.displayTitle}
               </h2>
-              {!config.contentNotesApproved && <DraftMark>Draft · approval needed (§20)</DraftMark>}
               {b.published && (
                 <p style={{ marginTop: 18 }}>
                   <Link className="tlink" href={bookPath(b)}>

@@ -4,11 +4,13 @@
  * from the mockup brief (placeholders until each entry's final length).
  * Dates are null until each entry publishes — never invented.
  *
- * status: "approved" ships; "draft" is built in place and flagged (v3 §20
- * approval) — it must not ship until approved; "pending" has no text yet
- * (shown on the archive, no entry page).
+ * status: "approved" lists publicly; "draft" (approval pending) is loaded but
+ * unpublished: never listed, and on pre-launch builds only reachable at its
+ * unlisted URL for review; "pending" has no text yet. Nothing renders a DRAFT
+ * stamp publicly (fix package 2026-12-05, F1/F3). Dates: null renders no date
+ * line (never a literal placeholder); set each date when the entry publishes.
  */
-import { entryNorthmen, entryBasil } from "./entries";
+import { entryNorthmen, entryBasil, entryRunes } from "./entries";
 
 export type DaybookStamp = "the-history" | "the-craft" | "the-house";
 
@@ -69,16 +71,17 @@ export const daybook: DaybookEntry[] = [
     title: "Why the Runes Cost Memories",
     standfirst: "The binding needed a price a long-lived man would actually feel. On building a magic system out of bookkeeping.",
     readingTime: "4 min read",
-    body: null,
-    status: "pending",
+    body: entryRunes,
+    status: "draft",
   },
 ];
 
-/** On the live site only approved entries list; pre-launch builds show all, flagged. */
+/** Only approved entries list anywhere (archive, home, sitemap). */
 import { SHOW_DRAFT_MARKERS } from "./config";
-export const visibleEntries = () => daybook.filter((e) => e.status === "approved" || SHOW_DRAFT_MARKERS);
+export const visibleEntries = () => daybook.filter((e) => e.status === "approved");
 export const entriesNewestFirst = () => [...visibleEntries()].sort((a, b) => b.number - a.number);
-export const hasPage = (e: DaybookEntry) => !!e.body && (e.status === "approved" || SHOW_DRAFT_MARKERS);
+export const hasPage = (e: DaybookEntry) => !!e.body && (e.status === "approved" || (e.status === "draft" && SHOW_DRAFT_MARKERS));
+export const isListed = (e: DaybookEntry) => !!e.body && e.status === "approved";
 export const getEntry = (slug: string) => daybook.find((e) => e.slug === slug && hasPage(e));
 export const entryPath = (e: DaybookEntry) => `/blog/${e.slug}/`;
 export const numberStamp = (n: number) => `Nº ${n}`;

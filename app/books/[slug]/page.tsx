@@ -5,7 +5,6 @@ import { Shell, Band } from "@/components/Shell";
 import { Cover } from "@/components/Cover";
 import { BuyLink } from "@/components/BuyLink";
 import { LettersBlock } from "@/components/LettersBlock";
-import { DraftMark } from "@/components/DraftMark";
 import { Rich, plain } from "@/components/Rich";
 import { JsonLd } from "@/components/JsonLd";
 import { bookPage } from "@/content/pages";
@@ -55,7 +54,6 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="book-buy">
               <BuyLink book={b}>{bookPage.buyCta}</BuyLink>
-              {!bib.asin && <DraftMark>ASIN assigned at publication (launch blocker 2) · buy button appears then</DraftMark>}
             </div>
             <dl className="biblio">
               <div>
