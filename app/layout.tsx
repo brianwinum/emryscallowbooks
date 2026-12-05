@@ -4,6 +4,7 @@ import { gloock, spectral, barlow } from "@/lib/fonts";
 import { SITE_URL, SITE_LIVE } from "@/content/config";
 import { seo } from "@/content/pages";
 import { ogImages } from "@/lib/seo";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,14 +35,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Without JavaScript the full nav shows; the MENU toggle needs JS. */}
         <noscript>
-          <style>{`.menu-btn{display:none!important}.nav-desktop{display:flex!important;flex-wrap:wrap}`}</style>
+          <style>{`.menu-btn{display:none!important}.nav-desktop{display:flex!important;flex-wrap:wrap}.to-top{opacity:1!important;visibility:visible!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body>
+        <div id="top" tabIndex={-1} />
         <a className="skip" href="#main">
           Skip to content
         </a>
         {children}
+        <BackToTop />
         {/* Cookie-free analytics (Vercel Web Analytics, scoped to this project only). */}
         <Analytics />
       </body>
