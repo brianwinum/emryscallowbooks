@@ -19,7 +19,7 @@ export default function PodcastIndex() {
     <Shell current="podcast" updated={podcastPage.updated}>
       <Band pad="head" labelledBy="pod-h">
         <div className="podcast-head">
-          {live ? <ArtSlot art={show.art} sizes="220px" label="SHOW ART" className="mark" /> : <Seal size={108} />}
+          {live ? <ArtSlot art={show.art} sizes="220px" label="SHOW ART" className="show-art show-art-head" /> : <Seal size={108} />}
           <p className="eyebrow">{show.eyebrow}</p>
           <h1 id="pod-h" className="h1">
             {show.displayName}

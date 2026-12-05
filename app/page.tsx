@@ -214,7 +214,7 @@ export default function Home() {
                 }
               />
               <div className="podcast-announced">
-                <ArtSlot art={show.art} sizes="(max-width: 760px) 100vw, 480px" label="SHOW ART · 3000×3000" className="series-art" />
+                <ArtSlot art={show.art} sizes="(max-width: 760px) 100vw, 480px" label="SHOW ART · 3000×3000" className="show-art" />
                 <div>
                   <ul className="row-list" role="list">
                     {eps.map((e) => (

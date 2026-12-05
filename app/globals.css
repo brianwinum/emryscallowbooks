@@ -1062,6 +1062,16 @@ textarea.field {
   aspect-ratio: 16 / 10;
   width: 100%;
 }
+/* Show art is square (3000×3000); never cropped. */
+.show-art {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+}
+.show-art-head {
+  width: 220px;
+}
 .feature-grid {
   display: grid;
   grid-template-columns: minmax(200px, 300px) 1fr;
@@ -1334,7 +1344,8 @@ textarea.field {
   flex-direction: column;
   align-items: flex-start;
 }
-.podcast-head .mark {
+.podcast-head .mark,
+.podcast-head .show-art-head {
   margin-bottom: 22px;
 }
 .podcast-head .h1 {
