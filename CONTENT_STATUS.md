@@ -23,7 +23,7 @@
 - ✅ Cover (blocker 4).
 - ✅ The seal — `public/art/seal-stone.jpg` (pale stone medallion, supplied 12-05, replaces the dark seal); favicon and touch icons from it, 64px icon is the owner's own 64px file.
 - ✅ Rune-Bound series mark — `public/art/mark-rune-bound-medallion.jpg` (iron knot medallion, replaced the signet ring 2026-12-05), cropped to its rim; one file at every size.
-- ⛔ Show art, painted, 3000×3000 exactly (podcast live state).
+- ✅ Show art — `public/art/show-black-ledger.jpg`, 3000×3000 (owner-supplied 2026-12-05): ledger by lamplight. Podcast share image now; shows on the page in the live state (the announced state shows the seal, per §12.1).
 - Free-tale cover (only when the tale exists).
 - OG images: placeholders in `public/og/` until art arrives.
 

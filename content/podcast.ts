@@ -32,8 +32,8 @@ export const show = {
   state: "announced" as "announced" | "live",
   /** Listen-on row (live state only): Apple Podcasts · Spotify · Amazon Music · RSS — added when the links are real. */
   platforms: [] as { label: string; href: string }[],
-  /** Show art: painted, 3000×3000 exactly. PENDING. */
-  art: { slot: "show-art", src: null as string | null, alt: "Show art for The Black Ledger: the Black Barrow seal before a barrow door at dusk." },
+  /** Show art: painted, 3000×3000 (owner-supplied 2026-12-05). Shown in the live state and as the podcast share image. */
+  art: { slot: "show-art", src: "/art/show-black-ledger.jpg" as string | null, alt: "Show art for The Black Ledger: an open ledger by lamplight, the title in gold above and Emrys Callow beneath." },
 };
 
 export const episodes: Episode[] = [
