@@ -12,12 +12,11 @@ export const AUTHOR_MAILBOX = "hello@emryscallowbooks.com";
 
 export const config = {
   /**
-   * LAUNCH BLOCKER 1 — TAGLINE (owner choosing; the "Real history." beat is
-   * kept and the v3 mockups carry it alone). The hero carries this single
-   * value. `null` hides it.
+   * Tagline — LOCKED by the owner 2026-12-05 (house tagline). Hero only;
+   * the footer keeps its own furniture. `null` hides it.
    */
-  tagline: "Real history." as string | null,
-  taglineApproved: false,
+  tagline: "Real history. Buried is not the same as gone." as string | null,
+  taglineApproved: true,
 
   /** LAUNCH BLOCKER 6 — Mautic form ID(s) supplied (set as env vars; see .env.example). */
 

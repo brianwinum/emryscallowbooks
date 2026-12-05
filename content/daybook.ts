@@ -52,7 +52,7 @@ export const daybook: DaybookEntry[] = [
   {
     number: 2,
     slug: "basil-the-accountant",
-    date: null,
+    date: "2026-12-05",
     updated: null,
     stamp: "the-history",
     title: "Basil the Accountant",
@@ -60,19 +60,19 @@ export const daybook: DaybookEntry[] = [
       "Basil II kept the empire the way the Bound keep their book: everything entered, everything priced, nothing forgiven. On the most frightening bookkeeper ever to wear a crown.",
     readingTime: "4 min read",
     body: entryBasil,
-    status: "draft",
+    status: "approved",
   },
   {
     number: 3,
     slug: "why-the-runes-cost-memories",
-    date: null,
+    date: "2026-12-05",
     updated: null,
     stamp: "the-craft",
     title: "Why the Runes Cost Memories",
     standfirst: "The binding needed a price a long-lived man would actually feel. On building a magic system out of bookkeeping.",
     readingTime: "4 min read",
     body: entryRunes,
-    status: "draft",
+    status: "approved",
   },
 ];
 

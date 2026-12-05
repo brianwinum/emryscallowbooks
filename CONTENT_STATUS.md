@@ -3,7 +3,7 @@
 `npm run prelaunch` enforces the items marked ⛔.
 
 ## Launch blockers
-- ⛔ **1 Tagline** — owner choosing. `config.tagline` carries "Real history." (the beat the v3 mockups show); `config.taglineApproved`.
+- ✅ **1 Tagline** — locked by the owner 2026-12-05: "Real history. Buried is not the same as gone." Hero only.
 - ⛔ **2 ASIN + Amazon link** — `catalogue.ts › biblio.asin`. Until set, buy buttons render the dashed FORTHCOMING stamp. Publication date also null until set.
 - ⛔ **3 Mailbox** — hello@emryscallowbooks.com (`config.authorMailboxLive`). Contact page, direct-address lines, Content Notes and Editorial Policy closings depend on it. Contact is out of the sitemap until live.
 - ✅ **4 Cover art** — locked final cover (1600×2560) in `public/covers/the-night-charter.jpg` (fix package 2026-12-05).
@@ -14,7 +14,7 @@
 - ⛔ About › *On the research* — PROPOSED (`config.researchApproved`).
 - ⛔ Editorial Policy (`config.editorialPolicyApproved`).
 - ⛔ Book 1 content notes (`config.contentNotesApproved`).
-- ⛔ Daybook Nº 2 *Basil the Accountant* and Nº 3 *Why the Runes Cost Memories* — full texts loaded, `status: "draft"`: not listed anywhere; on pre-launch builds reachable only at their unlisted URLs for review. Set `status: "approved"` (and the dates) to publish. Nº 2 spelling "Allelenjhon" kept as supplied; owner to confirm.
+- ✅ Daybook Nº 2 *Basil the Accountant* and Nº 3 *Why the Runes Cost Memories* — approved by the owner 2026-12-05 and published, dated 2026-12-05. Nº 2 spelling "Allelenjhon" kept as supplied.
 - Daybook dates: Nº 1 has no publication date yet (`date`/`updated` null → no date line renders). Set at publication.
 
 ## Art
