@@ -15,7 +15,14 @@ export const metadata: Metadata = {
   publisher: "Black Barrow Press",
   openGraph: { type: "website", siteName: "Emrys Callow", locale: "en_US", images: ogImages("home") },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon-64.png", type: "image/png", sizes: "64x64" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
+  },
   robots: SITE_LIVE ? undefined : { index: false, follow: false },
 };
 

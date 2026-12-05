@@ -23,7 +23,7 @@ export function ogImages(kind: OgKind, book?: Book): OgImage[] {
       if (home.hero.art.src) return [{ url: home.hero.art.src, width: 1741, height: 979, alt: home.hero.art.alt }];
       return [{ url: "/og/home-placeholder.png", width: 1200, height: 630, alt: "Emrys Callow — historical fiction and horror from Black Barrow Press." }];
     default:
-      return [{ url: "/og/seal-placeholder.png", width: 1200, height: 630, alt: "The Black Barrow Press seal." }];
+      return [{ url: "/art/seal.jpg", width: 1024, height: 1024, alt: "The seal: a raven on a stone doorway inside a ring of stone." }];
   }
 }
 

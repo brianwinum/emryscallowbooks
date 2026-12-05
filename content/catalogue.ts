@@ -33,7 +33,8 @@ export type Series = {
    * before its announcement). `line` is optional italic copy under the stamp.
    */
   keeping: { position: number; line?: string }[];
-  mark: Art;
+  /** `srcSmall`: optional close crop used below 60px. */
+  mark: Art & { srcSmall?: string | null };
   art: Art;
 };
 
@@ -98,7 +99,7 @@ export const series: Series[] = [
     readingOrder: ["the-night-charter"],
     // Book 2 is "in the keeping" (Book page foot line, §9). Line from the mockup brief — owner to confirm.
     keeping: [{ position: 2, line: "The Bound who survived the winter carry its debts with them." }],
-    mark: { slot: "mark-rune-bound", src: null, alt: "The Rune-Bound mark." },
+    mark: { slot: "mark-rune-bound", src: "/art/mark-rune-bound.jpg", srcSmall: "/art/mark-rune-bound-small.jpg", alt: "The Rune-Bound mark: a bronze signet ring with a knot on its face." },
     art: { slot: "series-art-rune-bound", src: "/art/series-art-rune-bound.jpg", alt: "A painting of Constantinople by moonlight: six cloaked Northmen with shields and spears cross a rooftop above the lamplit city, the harbour and a great domed church beyond." },
   },
 ];

@@ -1,10 +1,11 @@
 import { ArtSlot } from "./ArtSlot";
 
 /**
- * PLACEHOLDER MARKS. The mound-and-door seal (engraved/wax rendering) and the
- * series marks are art slots awaiting the painted files (v3 §2, DESIGN-SPEC §4).
+ * The seal (raven on the dolmen, stone ring) and the series marks: painted
+ * squares cropped to their circle (public/art/). Decorative wherever they
+ * appear beside the name, so alt is empty.
  */
-export const SEAL = { slot: "seal", src: null as string | null, alt: "" };
+export const SEAL = { slot: "seal", src: "/art/seal.jpg" as string | null, alt: "" };
 
 export function Seal({ size, label, className = "" }: { size: number; label?: string; className?: string }) {
   return (
@@ -14,10 +15,12 @@ export function Seal({ size, label, className = "" }: { size: number; label?: st
   );
 }
 
-export function SeriesMark({ art, size }: { art: { slot: string; src: string | null; alt: string }; size: number }) {
+/** Below 60px the mark uses its close crop (`srcSmall`, the knot on the signet face), which stays legible tiny. */
+export function SeriesMark({ art, size }: { art: { slot: string; src: string | null; srcSmall?: string | null; alt: string }; size: number }) {
+  const src = size < 60 && art.srcSmall ? art.srcSmall : art.src;
   return (
     <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
-      <ArtSlot art={{ ...art, alt: "" }} round sizes={`${size}px`}  />
+      <ArtSlot art={{ ...art, src, alt: "" }} round sizes={`${size}px`}  />
     </span>
   );
 }

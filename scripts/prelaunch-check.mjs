@@ -30,9 +30,9 @@ flag(/contentNotesApproved:\s*false/.test(cfg), "APPROVAL — Book 1 content not
 flag(/status:\s*"(draft|pending)"/.test(daybook), "APPROVAL — Daybook Nº 2 / Nº 3 not approved; unlisted on pre-launch builds only (content/daybook.ts status).");
 
 // Supplied assets and integration
-flag(/src:\s*null/.test(cat) || /src:\s*null/.test(pages), "ASSETS — An art slot is still on placeholder treatment (the Rune-Bound series mark).");
+flag(/src:\s*null[,\s]/.test(cat) || /src:\s*null[,\s]/.test(pages), "ASSETS — An art slot is still on placeholder treatment (catalogue/pages src: null).");
 flag(/src:\s*null as string \| null, alt: "Show art/.test(podcast), "ASSETS — Show art (3000×3000) not supplied; podcast OG is the placeholder.");
-flag(/PLACEHOLDER MARKS/.test(marks), "ASSETS — The seal is a placeholder slot (components/Marks.tsx).");
+flag(/src:\s*null/.test(marks), "ASSETS — The seal is a placeholder slot (components/Marks.tsx).");
 flag(!process.env.MAUTIC_FORM_URL || !process.env.MAUTIC_FORM_ID, "BLOCKER 6 — Letters Mautic form not configured (MAUTIC_FORM_URL / MAUTIC_FORM_ID).");
 flag(!process.env.MAUTIC_CONTACT_FORM_URL || !process.env.MAUTIC_CONTACT_FORM_ID, "BLOCKER 6 — Contact Mautic form not configured (MAUTIC_CONTACT_FORM_URL / MAUTIC_CONTACT_FORM_ID).");
 
