@@ -5,7 +5,7 @@ import { ArtSlot } from "./ArtSlot";
  * squares cropped to their circle (public/art/). Decorative wherever they
  * appear beside the name, so alt is empty.
  */
-export const SEAL = { slot: "seal", src: "/art/seal.jpg" as string | null, alt: "" };
+export const SEAL = { slot: "seal", src: "/art/seal-stone.jpg" as string | null, alt: "" };
 
 export function Seal({ size, label, className = "" }: { size: number; label?: string; className?: string }) {
   return (

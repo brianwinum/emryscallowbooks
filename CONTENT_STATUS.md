@@ -21,7 +21,7 @@
 - ✅ Home hero — `public/art/hero-barrow-door.png` (1741×979). Crop focal point set in `app/page.tsx` (`position`).
 - ✅ Rune-Bound series art — `public/art/series-art-rune-bound.jpg` (2560×1600); also the series page OG image.
 - ✅ Cover (blocker 4).
-- ✅ The seal — `public/art/seal.jpg` (cropped to the stone ring); favicon and touch icons from it. Reads dim at 34px (header) and as a favicon; a simplified small version is an open question for the owner.
+- ✅ The seal — `public/art/seal-stone.jpg` (pale stone medallion, supplied 12-05, replaces the dark seal); favicon and touch icons from it, 64px icon is the owner's own 64px file.
 - ✅ Rune-Bound series mark — `public/art/mark-rune-bound-medallion.jpg` (iron knot medallion, replaced the signet ring 2026-12-05), cropped to its rim; one file at every size.
 - ⛔ Show art, painted, 3000×3000 exactly (podcast live state).
 - Free-tale cover (only when the tale exists).
