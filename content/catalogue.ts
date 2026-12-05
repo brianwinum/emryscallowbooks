@@ -99,7 +99,7 @@ export const series: Series[] = [
     readingOrder: ["the-night-charter"],
     // Book 2 is "in the keeping" (Book page foot line, §9). Line from the mockup brief — owner to confirm.
     keeping: [{ position: 2, line: "The Bound who survived the winter carry its debts with them." }],
-    mark: { slot: "mark-rune-bound", src: "/art/mark-rune-bound.jpg", srcSmall: "/art/mark-rune-bound-small.jpg", alt: "The Rune-Bound mark: a bronze signet ring with a knot on its face." },
+    mark: { slot: "mark-rune-bound", src: "/art/mark-rune-bound-medallion.jpg", alt: "The Rune-Bound mark: an iron medallion with a rope-and-chain knot and four runes on its rim." },
     art: { slot: "series-art-rune-bound", src: "/art/series-art-rune-bound.jpg", alt: "A painting of Constantinople by moonlight: six cloaked Northmen with shields and spears cross a rooftop above the lamplit city, the harbour and a great domed church beyond." },
   },
 ];
