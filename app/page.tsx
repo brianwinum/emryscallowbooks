@@ -244,17 +244,18 @@ export default function Home() {
               </div>
             </>
           ) : (
-            <div className="podcast-announced">
+            <div className="pod-hero">
+              <ArtSlot art={show.art} sizes="(max-width: 760px) 280px, 320px" label="SHOW ART · 3000×3000" className="show-art" />
               <div>
                 <p className="eyebrow">{home.podcast.eyebrow}</p>
                 <h2 id="ledger-h" className="h-title">
                   {show.displayName}
                 </h2>
                 <p className="lead">{show.line}</p>
-              </div>
-              <div className="join-box">
-                <p className="italic-line">{show.announced}</p>
-                <JoinForm id="ledger-join" />
+                <div className="join-box pod-join">
+                  <p className="italic-line">{show.announced}</p>
+                  <JoinForm id="ledger-join" />
+                </div>
               </div>
             </div>
           )}

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell, Band } from "@/components/Shell";
-import { Seal } from "@/components/Marks";
 import { ArtSlot } from "@/components/ArtSlot";
 import { LettersBlock } from "@/components/LettersBlock";
 import { JsonLd } from "@/components/JsonLd";
-import { podcastPage, formatDate } from "@/content/pages";
+import { podcastPage, formatDate, home } from "@/content/pages";
 import { show, publishedEpisodes, episodePath } from "@/content/podcast";
 import { pageMeta, podcastJsonLd } from "@/lib/seo";
 
@@ -18,23 +17,29 @@ export default function PodcastIndex() {
   return (
     <Shell current="podcast" updated={podcastPage.updated}>
       <Band pad="head" labelledBy="pod-h">
-        <div className="podcast-head">
-          {live ? <ArtSlot art={show.art} sizes="220px" label="SHOW ART" className="show-art show-art-head" /> : <Seal size={108} />}
-          <p className="eyebrow">{show.eyebrow}</p>
-          <h1 id="pod-h" className="h1">
-            {show.displayName}
-          </h1>
-          <p className="lead">{show.line}</p>
-          {!live && <p className="italic-line">{show.announced}</p>}
-          {live && show.platforms.length > 0 && (
-            <p className="meta-row" style={{ marginTop: 24 }}>
-              {show.platforms.map((p) => (
-                <a key={p.href} className="stamp" href={p.href} rel="noopener">
-                  {p.label.toUpperCase()}
-                </a>
-              ))}
-            </p>
-          )}
+        {/* Mockup Podcast hero: square show art left; eyebrow, title, line and listen-on row right. */}
+        <div className="pod-hero">
+          <ArtSlot art={show.art} sizes="(max-width: 760px) 280px, 320px" label="SHOW ART · 3000×3000" className="show-art" priority />
+          <div className="podcast-head">
+            <p className="eyebrow">{show.eyebrow}</p>
+            <h1 id="pod-h" className="h1">
+              {show.displayName}
+            </h1>
+            <p className="lead">{show.line}</p>
+            {/* Listen-on row only once real platform links exist; until then the announced line. */}
+            {show.platforms.length > 0 ? (
+              <p className="listen-row">
+                <span className="listen-label">{home.podcast.listenOn}</span>
+                {show.platforms.map((p) => (
+                  <a key={p.href} href={p.href} rel="noopener">
+                    {p.label.toUpperCase()}
+                  </a>
+                ))}
+              </p>
+            ) : (
+              !live && <p className="italic-line">{show.announced}</p>
+            )}
+          </div>
         </div>
       </Band>
       {live && (
